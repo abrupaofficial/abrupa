@@ -1,39 +1,339 @@
+
+/* Authentic Odisha Handloom & Jewelry Aesthetic */
+
 @import "tailwindcss";
 
+/* =============== COLOR PALETTE =============== */
+:root {
+  /* Sambalpuri Saree Colors */
+  --sambalpuri-maroon: #941F29;      /* Deep maroon - traditional saree base */
+  --sambalpuri-cream: #FFF8ED;       /* Cream - handloom cotton */
+  --sambalpuri-gold: #D4AF37;        /* Gold - temple jewelry accent */
+  --sambalpuri-black: #1C1512;       /* Dark brown-black - contrast */
+  --sambalpuri-rust: #A52630;        /* Rust red - ikat accent */
+  --sambalpuri-ivory: #FDF8F5;       /* Ivory - light background */
+  --sambalpuri-brown: #674B3B;       /* Earth brown - text muted */
+  --sambalpuri-orange: #C9A227;      /* Saffron gold - highlights */
+}
+
+/* =============== SCROLL BEHAVIOR =============== */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sambalpuri-maroon) var(--sambalpuri-cream);
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sambalpuri-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sambalpuri-maroon);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sambalpuri-rust);
+}
+
+/* =============== BASE STYLES =============== */
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-}
-
 body {
   margin: 0;
-  background: #EFE5D0;
-  color: #111111;
-  font-family: Arial, sans-serif;
+  background: var(--sambalpuri-cream);
+  color: var(--sambalpuri-black);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+a:hover {
+  opacity: 0.7;
 }
 
 button {
   font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
 }
 
+img {
+  max-width: 100%;
+  display: block;
+}
 
+/* =============== SAMBALPURI ANIMATIONS =============== */
 
+/* Floating ikat motif animation */
+@keyframes floatMotif {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+  }
+}
 
+/* Gentle pulse for decorative elements */
+@keyframes sambalpuriPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
 
+/* Shimmer effect for gold accents */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Fade in from bottom */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scale in animation */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =============== SAMBALPURI PATTERNS =============== */
+
+/* Ikat weave pattern */
+.ikat-pattern {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--sambalpuri-maroon) 0px,
+    var(--sambalpuri-maroon) 2px,
+    transparent 2px,
+    transparent 8px,
+    var(--sambalpuri-rust) 8px,
+    var(--sambalpuri-rust) 10px,
+    transparent 10px,
+    transparent 16px
+  );
+  background-size: 32px 100%;
+}
+
+/* Temple border pattern */
+.temple-border {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--sambalpuri-maroon) 0px,
+    var(--sambalpuri-maroon) 10px,
+    var(--sambalpuri-gold) 10px,
+    var(--sambalpuri-gold) 20px
+  );
+}
+
+/* Diamond ikat motif */
+.diamond-ikat {
+  background-image:
+    radial-gradient(
+      ellipse at center,
+      var(--sambalpuri-maroon) 0%,
+      var(--sambalpuri-maroon) 20%,
+      transparent 20%,
+      transparent 80%,
+      var(--sambalpuri-rust) 80%,
+      var(--sambalpuri-rust) 100%
+    );
+  background-size: 24px 24px;
+}
+
+/* =============== UTILITY CLASSES =============== */
+
+/* Text colors */
+.text-maroon { color: var(--sambalpuri-maroon); }
+.text-gold { color: var(--sambalpuri-gold); }
+.text-cream { color: var(--sambalpuri-cream); }
+.text-rust { color: var(--sambalpuri-rust); }
+
+/* Background colors */
+.bg-maroon { background-color: var(--sambalpuri-maroon); }
+.bg-gold { background-color: var(--sambalpuri-gold); }
+.bg-cream { background-color: var(--sambalpuri-cream); }
+.bg-ivory { background-color: var(--sambalpuri-ivory); }
+
+/* Border colors */
+.border-maroon { border-color: var(--sambalpuri-maroon); }
+.border-gold { border-color: var(--sambalpuri-gold); }
+.border-rust { border-color: var(--sambalpuri-rust); }
+
+/* Animation utilities */
+.animate-float {
+  animation: floatMotif 4s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: sambalpuriPulse 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--sambalpuri-gold) 0%,
+    var(--sambalpuri-orange) 50%,
+    var(--sambalpuri-gold) 100%
+  );
+  background-size: 200% auto;
+  animation: goldShimmer 3s linear infinite;
+}
+
+/* =============== SAMBALPURI BUTTON STYLES =============== */
+.btn-sambalpuri-primary {
+  background: var(--sambalpuri-maroon);
+  color: white;
+  padding: 14px 32px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sambalpuri-primary:hover {
+  background: var(--sambalpuri-rust);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(148, 31, 41, 0.3);
+}
+
+.btn-sambalpuri-secondary {
+  background: transparent;
+  color: var(--sambalpuri-maroon);
+  border: 2px solid var(--sambalpuri-maroon);
+  padding: 12px 28px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.btn-sambalpuri-secondary:hover {
+  background: var(--sambalpuri-maroon);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-sambalpuri-gold {
+  background: linear-gradient(135deg, var(--sambalpuri-gold), var(--sambalpuri-orange));
+  color: var(--sambalpuri-black);
+  padding: 14px 32px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.btn-sambalpuri-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+}
+
+/* =============== SECTION DIVIDERS =============== */
+.sambalpuri-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 2rem 0;
+}
+
+.sambalpuri-divider::before,
+.sambalpuri-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--sambalpuri-maroon),
+    transparent
+  );
+}
+
+.sambalpuri-divider-icon {
+  color: var(--sambalpuri-maroon);
+  font-size: 1.2rem;
+}
+
+/* =============== CARD STYLES =============== */
+.card-sambalpuri {
+  background: white;
+  border: 1px solid rgba(148, 31, 41, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sambalpuri::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--sambalpuri-maroon),
+    var(--sambalpuri-gold),
+    var(--sambalpuri-maroon)
+  );
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.card-sambalpuri:hover::before {
+  transform: scaleX(1);
+}
+
+.card-sambalpuri:hover {
+  box-shadow: 0 12px 40px rgba(148, 31, 41, 0.15);
+  transform: translateY(-4px);
+}
+
+/* =============== MARQUEE ANIMATION =============== */
 @keyframes marquee {
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(-50%);
   }
@@ -41,4 +341,21 @@ button {
 
 .animate-marquee {
   animation: marquee 25s linear infinite;
-} 
+}
+
+/* =============== RESPONSIVE UTILITIES =============== */
+@media (max-width: 768px) {
+  .sambalpuri-divider {
+    gap: 12px;
+  }
+
+  .sambalpuri-divider::before,
+  .sambalpuri-divider::after {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--sambalpuri-maroon) 50%,
+      transparent
+    );
+  }
+}

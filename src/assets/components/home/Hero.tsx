@@ -1,309 +1,336 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import abrupaLogo from "../../images/abrupa_logo.png";
 
 function Hero() {
   const container = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      const ctx = gsap.context(() => {
-        const tl = gsap.timeline({
-          defaults: {
-            ease: "power4.out",
-          },
-        });
+  useGSAP(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out" },
+      });
 
-        /* ================================
-           INITIAL IMAGE REVEAL
-        ================================= */
+      // Top ikat border reveal
+      tl.fromTo(
+        ".ikat-top",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 1.1, transformOrigin: "left" }
+      );
 
-        tl.fromTo(
-          ".hero-image",
-          {
-            scale: 1.25,
-            opacity: 0,
-          },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: 2,
-            ease: "power3.out",
-          }
-        );
+      // Bottom ikat border reveal
+      tl.fromTo(
+        ".ikat-bottom",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 1.1, transformOrigin: "right" },
+        "-=0.8"
+      );
 
-        /* ================================
-           DARK OVERLAY
-        ================================= */
+      // Brand logo reveal
+      tl.fromTo(
+        ".brand-logo",
+        { opacity: 0, y: 25, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 1.2 },
+        "-=0.4"
+      );
 
-        tl.fromTo(
-          ".hero-overlay",
-          {
-            opacity: 0,
-          },
-          {
-            opacity: 1,
-            duration: 1.2,
-          },
-          "-=1.5"
-        );
+      // Heritage divider reveal
+      tl.fromTo(
+        ".heritage-divider",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.8 },
+        "-=0.5"
+      );
 
-        /* ================================
-           TOP LABEL
-        ================================= */
+      // Opening content staggered reveal
+      tl.fromTo(
+        ".opening-content",
+        { opacity: 0, y: 25 },
+        { opacity: 1, y: 0, duration: 0.9, stagger: 0.15 },
+        "-=0.3"
+      );
 
-        tl.fromTo(
-          ".hero-subtitle",
-          {
-            y: 25,
-            opacity: 0,
-            letterSpacing: "0.6em",
-          },
-          {
-            y: 0,
-            opacity: 1,
-            letterSpacing: "0.35em",
-            duration: 0.8,
-          },
-          "-=0.8"
-        );
+      // Hero footer reveal
+      tl.fromTo(
+        ".hero-footer",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.7 },
+        "-=0.2"
+      );
 
-        /* ================================
-           MAIN TITLE REVEAL
-        ================================= */
+      // Floating motif animations
+      gsap.to(".floating-motif-1", {
+        y: -15,
+        rotation: 5,
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: "power1.inOut",
+      });
 
-        tl.fromTo(
-          ".hero-title-line",
-          {
-            yPercent: 120,
-          },
-          {
-            yPercent: 0,
-            duration: 1.2,
-            stagger: 0.15,
-            ease: "power4.out",
-          },
-          "-=0.4"
-        );
+      gsap.to(".floating-motif-2", {
+        y: 12,
+        rotation: -3,
+        duration: 3.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "power1.inOut",
+      });
 
-        /* ================================
-           DESCRIPTION
-        ================================= */
+      gsap.to(".floating-motif-3", {
+        y: -8,
+        rotation: 4,
+        duration: 4.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "power1.inOut",
+      });
 
-        tl.fromTo(
-          ".hero-description",
-          {
-            y: 30,
-            opacity: 0,
-          },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-          },
-          "-=0.7"
-        );
+      // Subtle background scale
+      gsap.to(".hero-bg-pattern", {
+        scale: 1.05,
+        duration: 15,
+        ease: "none",
+      });
+    }, container);
 
-        /* ================================
-           BUTTONS
-        ================================= */
-
-        tl.fromTo(
-          ".hero-button",
-          {
-            y: 30,
-            opacity: 0,
-          },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            stagger: 0.15,
-          },
-          "-=0.5"
-        );
-
-        /* ================================
-           BOTTOM BRANDING
-        ================================= */
-
-        tl.fromTo(
-          ".hero-bottom",
-          {
-            y: 20,
-            opacity: 0,
-          },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            stagger: 0.2,
-          },
-          "-=0.3"
-        );
-
-        /* ================================
-           SCROLL INDICATOR
-        ================================= */
-
-        gsap.to(".scroll-line", {
-          scaleX: 0.3,
-          transformOrigin: "left center",
-          duration: 1.2,
-          repeat: -1,
-          yoyo: true,
-          ease: "power1.inOut",
-        });
-
-        /* ================================
-           SLOW IMAGE MOVEMENT
-        ================================= */
-
-        gsap.to(".hero-image", {
-          scale: 1.08,
-          duration: 12,
-          ease: "none",
-          delay: 2,
-        });
-
-      }, container);
-
-      return () => ctx.revert();
-    },
-    {
-      scope: container,
-    }
-  );
+    return () => ctx.revert();
+  }, { scope: container });
 
   return (
     <section
       ref={container}
-      className="relative h-[calc(100vh-112px)] min-h-[600px] overflow-hidden bg-[#2B1B14]"
+      className="relative min-h-[100svh] w-full overflow-hidden flex items-center justify-center bg-[#FFF8ED]"
     >
+      {/* ================= BACKGROUND ================= */}
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,#fffdf8_0%,#fff7eb_75%,#f4e8d7_100%)]" />
 
-      {/* ================= BACKGROUND IMAGE ================= */}
-
-      <img
-        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2200&q=95"
-        alt="ABRUPA Fashion Collection"
-        className="hero-image absolute inset-0 h-full w-full object-cover"
+      {/* Subtle textile texture */}
+      <div
+        className="hero-bg-pattern absolute inset-0 opacity-[0.04] pointer-events-none"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(0deg, transparent 0px, transparent 5px, #8f2929 6px)",
+        }}
       />
 
+      {/* Floating Sambalpuri motifs */}
+      <div className="floating-motif-1 absolute top-1/4 left-10 w-12 h-12 opacity-30 text-[#941F29] pointer-events-none">
+        <svg viewBox="0 0 32 32" className="w-full h-full" fill="none">
+          <path
+            d="M16 2 L24 10 L16 18 L8 10 Z"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            fill="#FFF8ED"
+          />
+          <circle cx="16" cy="10" r="2" fill="currentColor" />
+        </svg>
+      </div>
 
-      {/* ================= OVERLAY ================= */}
+      <div className="floating-motif-2 absolute bottom-1/3 right-10 w-16 h-16 opacity-20 text-[#A52630] pointer-events-none">
+        <svg viewBox="0 0 32 32" className="w-full h-full" fill="none">
+          <g>
+            <path
+              d="M16 2 L25 11 L16 20 L7 11 Z"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M16 14 L23 21 L16 28 L9 21 Z"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <circle cx="16" cy="16" r="2" fill="currentColor" />
+          </g>
+        </svg>
+      </div>
 
-      <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/10" />
+      <div className="floating-motif-3 absolute top-1/2 left-20 w-10 h-10 opacity-25 text-[#D4AF37] pointer-events-none">
+        <svg viewBox="0 0 24 24" className="w-full h-full" fill="none">
+          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="12" cy="12" r="4" fill="currentColor" />
+        </svg>
+      </div>
 
+      {/* ================= SAMBALPURI PATTERN DEFS ================= */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <pattern id="premium-ikat" width="100" height="24" patternUnits="userSpaceOnUse">
+            <rect width="100" height="24" fill="#21100F" />
 
-      {/* ================= CONTENT ================= */}
+            {/* Fine woven lines */}
+            <path
+              d="M0 2 H100 M0 22 H100"
+              stroke="#A52630"
+              strokeWidth="1.5"
+            />
 
-      <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-6 md:px-10">
+            <path
+              d="M0 5 H100 M0 19 H100"
+              stroke="#F8EBDD"
+              strokeWidth="0.8"
+            />
 
-        <div className="max-w-4xl text-white">
+            {/* Sambalpuri diamonds */}
+            <path
+              d="M16 12 L25 3 L34 12 L25 21 Z"
+              fill="#A52630"
+              stroke="#F8EBDD"
+              strokeWidth="1"
+            />
 
-          {/* Subtitle */}
+            <path
+              d="M25 7 L30 12 L25 17 L20 12 Z"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="1"
+            />
 
-          <p className="hero-subtitle mb-6 text-[10px] font-medium tracking-[0.35em] md:text-xs">
-            ABRUPA • NEW COLLECTION
-          </p>
+            {/* Four-petal motif */}
+            <g transform="translate(65 12)">
+              <path
+                d="M0 -8 C-4 -5 -4 -2 0 0 C4 -2 4 -5 0 -8Z"
+                fill="#F8EBDD"
+              />
+              <path
+                d="M8 0 C5 -4 2 -4 0 0 C2 4 5 4 8 0Z"
+                fill="#F8EBDD"
+              />
+              <path
+                d="M0 8 C4 5 4 2 0 0 C-4 2 -4 5 0 8Z"
+                fill="#F8EBDD"
+              />
+              <path
+                d="M-8 0 C-5 4 -2 4 0 0 C-2 -4 -5 -4 -8 0Z"
+                fill="#F8EBDD"
+              />
+              <circle r="2" fill="#A52630" />
+            </g>
 
+            <path
+              d="M90 5 L96 12 L90 19 L84 12 Z"
+              fill="#A52630"
+              stroke="#F8EBDD"
+              strokeWidth="0.8"
+            />
+          </pattern>
+        </defs>
+      </svg>
 
-          {/* Main Heading */}
+      {/* ================= TOP BORDER ================= */}
+      <div className="ikat-top absolute top-0 left-0 w-full z-20">
+        <div className="h-[21px] sm:h-[24px] border-b border-[#A52630]">
+          <svg
+            viewBox="0 0 1200 24"
+            preserveAspectRatio="none"
+            className="w-full h-full block"
+          >
+            <rect width="1200" height="24" fill="url(#premium-ikat)" />
+          </svg>
+        </div>
+      </div>
 
-          <div className="overflow-hidden">
+      {/* ================= BOTTOM BORDER ================= */}
+      <div className="ikat-bottom absolute bottom-0 left-0 w-full z-20">
+        <div className="h-[21px] sm:h-[24px] border-t border-[#A52630]">
+          <svg
+            viewBox="0 0 1200 24"
+            preserveAspectRatio="none"
+            className="w-full h-full block"
+          >
+            <rect width="1200" height="24" fill="url(#premium-ikat)" />
+          </svg>
+        </div>
+      </div>
 
-            <h1 className="hero-title-line text-5xl font-light leading-[0.9] tracking-tight sm:text-6xl md:text-8xl lg:text-9xl">
-              DEFINE YOUR
-            </h1>
+      {/* ================= INNER FRAME ================= */}
+      <div className="absolute inset-x-4 sm:inset-x-6 top-8 bottom-8 border-x border-[#A52630]/20 pointer-events-none" />
 
-          </div>
+      {/* ================= MAIN CONTENT ================= */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-8 sm:px-12 py-16 sm:py-20 flex flex-col items-center text-center">
 
+        {/* Top label */}
+        <p className="opening-content text-[9px] sm:text-[10px] font-semibold tracking-[0.42em] text-[#941F29] mb-5 sm:mb-6">
+          A CELEBRATION OF ODISHA
+        </p>
 
-          <div className="overflow-hidden">
+        {/* ABRUPA LOGO */}
+        <img
+          src={abrupaLogo}
+          alt="ABRUPA"
+          className="brand-logo w-[78%] max-w-[660px] max-h-[31vh] object-contain"
+        />
 
-            <h1 className="hero-title-line text-5xl font-light leading-[0.9] tracking-tight sm:text-6xl md:text-8xl lg:text-9xl">
+        {/* DIVIDER */}
+        <div className="heritage-divider flex items-center gap-4 w-full max-w-[330px] my-7 sm:my-8">
+          <span className="h-px flex-1 bg-[#A52630]" />
 
-              OWN
+          <svg
+            viewBox="0 0 32 32"
+            className="w-7 h-7 shrink-0"
+            fill="none"
+          >
+            <path
+              d="M16 1 L25 10 L16 19 L7 10 Z"
+              stroke="#A52630"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M16 13 L25 22 L16 31 L7 22 Z"
+              stroke="#A52630"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M1 16 L10 7 L19 16 L10 25 Z"
+              stroke="#A52630"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M13 16 L22 7 L31 16 L22 25 Z"
+              stroke="#A52630"
+              strokeWidth="1.5"
+            />
+            <circle cx="16" cy="16" r="2" fill="#A52630" />
+          </svg>
 
-              <span className="ml-3 italic font-normal">
-                STYLE.
-              </span>
-
-            </h1>
-
-          </div>
-
-
-          {/* Description */}
-
-          <p className="hero-description mt-8 max-w-md text-sm leading-7 text-white/75 md:text-base md:leading-8">
-
-            Discover fashion made for every mood, every moment,
-            and every version of you.
-
-          </p>
-
-
-          {/* Buttons */}
-
-          <div className="mt-10 flex flex-wrap gap-4">
-
-            <button className="hero-button group relative overflow-hidden bg-[#EFE5D0] px-8 py-4 text-[10px] font-semibold tracking-[0.2em] text-[#2B1B14]">
-
-              <span className="relative z-10">
-                SHOP WOMEN
-              </span>
-
-              <span className="absolute inset-0 translate-y-full bg-[#C9A227] transition duration-500 group-hover:translate-y-0" />
-
-            </button>
-
-
-            <button className="hero-button border border-white/70 px-8 py-4 text-[10px] font-semibold tracking-[0.2em] text-white transition duration-300 hover:bg-white hover:text-[#2B1B14]">
-
-              SHOP MEN
-
-            </button>
-
-          </div>
-
+          <span className="h-px flex-1 bg-[#A52630]" />
         </div>
 
-      </div>
+        {/* OPENING SOON */}
+        <h1 className="opening-content font-serif text-[clamp(32px,5vw,58px)] font-semibold leading-tight tracking-[0.07em] text-[#941F29]">
+          OPENING SOON
+        </h1>
 
+        <p className="opening-content mt-3 text-[9px] sm:text-[11px] font-medium tracking-[0.32em] text-[#813A37]">
+          A NEW CHAPTER OF ODIA ELEGANCE
+        </p>
 
-      {/* ================= BOTTOM INFO ================= */}
+        {/* DESCRIPTION */}
+        <p className="opening-content max-w-lg mt-6 text-[12px] sm:text-[14px] leading-7 text-[#674B3B]">
+          Bringing the timeless beauty of Odisha's traditional
+          Sambalpuri sarees and handloom heritage closer to you.
+        </p>
 
-      <div className="hero-bottom absolute bottom-7 left-6 z-10 text-[10px] tracking-[0.3em] text-white/60 md:left-10">
+        {/* BOTTOM BRANDING */}
+        <div className="hero-footer mt-8 sm:mt-10">
+          <p className="text-[9px] sm:text-[10px] font-semibold tracking-[0.25em] text-[#941F29]">
+            WEAVING TRADITION, CELEBRATING ELEGANCE
+          </p>
 
-        ABRUPA.SHOP
+          <div className="flex items-center justify-center gap-3 mt-4">
+            <span className="w-7 h-px bg-[#A52630]/50" />
+            <span className="text-[#A52630] text-xs">◆</span>
+            <span className="w-7 h-px bg-[#A52630]/50" />
+          </div>
 
-      </div>
-
-
-      {/* ================= SCROLL INDICATOR ================= */}
-
-      <div className="hero-bottom absolute bottom-7 right-6 z-10 hidden items-center gap-4 text-[10px] tracking-[0.2em] text-white/60 md:flex md:right-10">
-
-        <span>
-          SCROLL TO EXPLORE
-        </span>
-
-        <div className="h-px w-14 overflow-hidden bg-white/30">
-
-          <div className="scroll-line h-full w-full bg-white" />
-
+          <p className="text-[9px] tracking-[0.35em] text-[#8A6552] mt-3">
+            ABRUPA.SHOP
+          </p>
         </div>
-
       </div>
-
-
-      {/* ================= DECORATIVE LINE ================= */}
-
-      <div className="absolute bottom-0 left-0 z-10 h-px w-full bg-white/20" />
-
     </section>
   );
-} 
+}
 
 export default Hero;

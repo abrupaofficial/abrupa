@@ -9,11 +9,12 @@ import BrandStory from "../../components/home/BrandStory";
 import WhyAbrupa from "../../components/home/WhyAbrupa";
 import Newsletter from "../../components/home/Newsletter";
 import Footer from "../../components/layout/Footer";
+import OpeningSoon from "../../components/home/OpeningSoon";
 
 function Home() {
   return (
     <>
-      <AnnouncementBar />
+      {/* <AnnouncementBar />
       <Header />
 
       <main>
@@ -27,7 +28,9 @@ function Home() {
         <Newsletter />
       </main>
 
-      <Footer />
+      
+      <Footer /> */}
+      <OpeningSoon />
     </>
   );
 }
